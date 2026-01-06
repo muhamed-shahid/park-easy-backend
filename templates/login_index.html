@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Parking App Login</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Login</h2>
+<form id="form1" name="form1" method="post" action="/login_post">
+        <div class="textbox">
+          <input type="text" placeholder="Username" name="textfield" required>
+        </div>
+        <div class="textbox">
+          <input type="password" placeholder="Password" name="textfield2" required>
+        </div>
+        <div class="login-btn">
+          <button type="submit">Login</button>
+        </div>
+        <div class="forgot-password">
+          <a href="/pm_register">Sign up</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

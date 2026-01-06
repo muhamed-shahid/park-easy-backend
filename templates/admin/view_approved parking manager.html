@@ -1,0 +1,38 @@
+{% extends "admin/change_pass.html" %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+     <style>
+        th{background-color: #eed5a2;}
+    </style>
+</head>
+
+<body>
+<table width="357" height="108" border="5" class="table table-bordered">
+  <tr>
+    <th scope="col">SL NO.</th>
+    <th scope="col">NAME</th>
+    <th scope="col">PHONE</th>
+    <th scope="col">EMAIL</th>
+    <th scope="col">ADDRESS</th>
+    <th scope="col">PHOTO</th>
+    <th scope="col">PROOF</th>
+  </tr>
+    {% for i in view %}
+  <tr>
+    <td>{{ forloop.counter }}&nbsp;</td>
+    <td>{{ i.name }}</td>
+    <td>{{ i.phone }}&nbsp;</td>
+    <td>&nbsp;{{ i.email }}</td>
+    <td>Place:{{ i.place }}<br>Post:{{ i.post }}<br>Pin:{{ i.pin }}&nbsp;</td>
+    <td><img src="{{ i.photo }}"height="100"width="60">&nbsp;</td>
+    <td><a href="{{ i.proof }}"class=" btn" >view</a>&nbsp;</td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

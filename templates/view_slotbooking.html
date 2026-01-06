@@ -1,0 +1,55 @@
+{% extends "sub_page.html" %}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+     <style>
+        th{background-color: #eed5a2;}
+        .table-container {
+            display: flex;
+            justify-content: center; /* Center the table horizontally */
+        }
+         table {
+            margin: 0 ; /* Center the table horizontally */
+        }
+    </style>
+</head>
+
+<body>
+
+<form id="form1" name="form1" method="post" action="">
+<div class="table-container">
+
+  <table width="700" height="108" border="5" class="table table-bordered">
+    <tr>
+      <th width="41" scope="col">SL NO.</th>
+      <th width="61" scope="col">SLOT NO.</th>
+      <th width="48" scope="col">DATE</th>
+      <th width="64" scope="col">USER INFO</th>
+      <th width="85" scope="col">STATUS</th>
+      <th width="84" scope="col">&nbsp;</th>
+    </tr>
+      {% for i in view %}
+    <tr>
+      <td>{{ forloop.counter }}&nbsp;</td>
+      <td>{{ i.SLOT.slot_count }}&nbsp;</td>
+      <td>{{ i.date }}&nbsp;</td>
+      <td>{{ i.USER.name }}<br>
+          {{ i.USER.email }}&nbsp;</td>
+      <td>{{ i.status }}&nbsp;</td>
+      <td><p><a href="/pm_slotbooking_approve/{{ i.id }}" class="btn btn-success">Approve</a></p>
+      <p><a href="/pm_slotbooking_reject/{{ i.id }}" class="btn btn-success">Reject</a></p></td>
+
+    </tr>
+      {% endfor %}
+  </table>
+</div>
+
+</form>
+
+</body>
+</html>
+{% endblock %}

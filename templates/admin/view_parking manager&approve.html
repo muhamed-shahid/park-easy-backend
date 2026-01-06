@@ -1,0 +1,43 @@
+
+{% extends "admin/change_pass.html" %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+     <style>
+        th{background-color: #eed5a2;}
+    </style>
+</head>
+
+<body>
+<table width="375" border="1" class="table table-bordered">
+  <tr>
+    <th width="20" scope="col">Sl no.</th>
+    <th width="28" scope="col">NAME</th>
+    <th width="41" scope="col">PHONE</th>
+    <th width="38" scope="col">EMAIL</th>
+    <th width="54" scope="col">ADDRESS</th>
+    <th width="38" scope="col">PHOTO</th>
+    <th width="35" scope="col">PROOF</th>
+    <th width="69" scope="col">&nbsp;</th>
+  </tr>
+    {% for i  in view %}
+  <tr>
+    <td>{{ forloop.counter }}&nbsp;</td>
+    <td>{{ i.name }}</td>
+    <td>{{ i.phone }}&nbsp;</td>
+    <td>&nbsp;{{ i.email }}</td>
+    <td>Place:{{ i.place }}<br>Post:{{ i.post }}<br>Pin:{{ i.pin }}&nbsp;</td>
+    <td><img src="{{ i.photo }}"height="100"width="50">&nbsp;</td>
+    <td><a href="{{ i.proof }}" ><img src="/static/assets/img/logo/pdf.png" alt="" height="100"width="100"></a> </td>
+
+    <td><p><a href="/adm_appprove_pm/{{ i.LOGIN.id }}" class="btn btn-success">Approve</a></p>
+    <p><a href="/adm_reject_pm/{{ i.LOGIN.id }}" class="btn btn-danger">Reject</a></p></td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

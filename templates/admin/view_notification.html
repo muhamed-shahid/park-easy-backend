@@ -1,0 +1,35 @@
+{% extends "admin/change_pass.html" %}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+    <style>
+        th{background-color: #eed5a2;}
+    </style>
+</head>
+
+<body>
+<table width="284" border="1" class="table table-bordered">
+  <tr>
+    <th width="89" scope="col">SL NO.</th>
+    <th width="71" scope="col">NOTIFICATION</th>
+    <th width="71" scope="col">DATE</th>
+    <th width="23" scope="col">&nbsp;</th>
+  </tr>
+    {% for i in view %}
+
+  <tr>
+    <td>{{ forloop.counter }}&nbsp;</td>
+    <td>{{ i.Notification }}&nbsp;</td>
+    <td>{{ i.date }}&nbsp;</td>
+    <td><a href="/adm_delete_notification/{{ i.id }}" class="btn btn-success">Delete</a></td>
+  </tr>
+        {% endfor %}
+
+</table>
+</body>
+</html>
+{% endblock %}
